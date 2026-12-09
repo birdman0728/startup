@@ -12,7 +12,7 @@ export default function App() {
     <BrowserRouter>    
         <div className="body bg-dark text-light">
         <header className="container-fluid">
-            <nav className="navbar fixed-top navbar-dark">
+            <nav className="navbar navbar-expand navbar-dark">
             <div className="navbar-brand">
                 Simon<sup>&reg;</sup>
             </div>

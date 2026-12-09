@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap');
+
 header{
 	background-color: skyblue;
 }
@@ -26,7 +28,6 @@ main {
 	margin-top: 1rem;
 }
 
-@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap');
 nav {
 	text-align: left;
 	font-family: 'Roboto', sans-serif;

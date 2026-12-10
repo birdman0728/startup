@@ -28,6 +28,7 @@ export default function App() {
             <menu className="navbar-nav flex-grow-1">
                 {(authState === AuthState.Unauthenticated || authState === AuthState.Unknown) && (
                     <li className="nav-item">
+                        
                     <NavLink className="nav-link" to="/">
                         Login
                     </NavLink>
@@ -57,9 +58,7 @@ export default function App() {
         </header>
 
         <Routes>
-            <Route path="/" element={<Login 
-                userName ="{userName}" 
-                authState={authState}
+            <Route path="/" element={<Login
                 onAuthChange={(userName, authState)=> {
                     setUserName(userName);
                     setAuthState(authState);

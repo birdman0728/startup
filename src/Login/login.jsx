@@ -1,9 +1,17 @@
 import React from 'react';
+import './index'
 
 export function Login() {
   return (
-    <main className="container-fluid bg-secondary text-center">
-      <div>login displayed here</div>
+    <main>
+        <form>
+            <div className="login-controls">
+                <p id="login-title">Login to your account</p>
+                <input type="email" placeholder="Email"></input>
+                <input type="password" placeholder="Password"></input>
+                <button type="submit">Login</button>
+            </div>
+        </form>
     </main>
   );
 }

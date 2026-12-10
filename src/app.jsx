@@ -6,6 +6,8 @@ import { BrowserRouter, NavLink, Route, Routes } from 'react-router-dom';
 import { Login } from './Login/login';
 import { Forest } from './Forest/forest';
 import { About } from './About/about';
+import { useState } from 'react';
+import { AuthState } from './Login/authState';
 
 export default function App() {
   return (
@@ -17,16 +19,20 @@ export default function App() {
                 BarkMarks<sup>&reg;</sup>
             </div>
             <menu className="navbar-nav">
-                <li className="nav-item">
-                <NavLink className="nav-link" to="/">
-                    Login
-                </NavLink>
-                </li>
-                <li className="nav-item">
-                <NavLink className="nav-link" to="play">
-                    Forest
-                </NavLink>
-                </li>
+                {AuthState === AuthState.Authenticated && (
+                    <li className="nav-item">
+                    <NavLink className="nav-link" to="/">
+                        Login
+                    </NavLink>
+                    </li>
+                )}
+                {AuthState === AuthState.Unauthenticated && (
+                    <li className="nav-item">
+                    <NavLink className="nav-link" to="forest">
+                        Forest
+                    </NavLink>
+                    </li>
+                )}
                 <li className="nav-item">
                 <NavLink className="nav-link" to="about">
                     About
@@ -37,8 +43,15 @@ export default function App() {
         </header>
 
         <Routes>
-            <Route path="/" element={<Login />} exact />
-            <Route path="play" element={<Forest />} />
+            <Route path="/" element={<Login 
+                userName ="{userName}" 
+                authState={authState}
+                onAuthChange={(userName, authState)=> {
+                    setUserName(userName);
+                    setAuthState(authState);
+                }} 
+                />} exact />
+            <Route path="forest" element={<Forest />} />
             <Route path="about" element={<About />} />
             <Route path="*" element={<NotFound />} />
         </Routes>

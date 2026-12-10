@@ -10,23 +10,30 @@ import { useState } from 'react';
 import { AuthState } from './Login/authState';
 
 export default function App() {
+    const [userName, setUserName] = useState('');
+    const [authState, setAuthState] = useState(AuthState.Authenticated);
+    const handleLogout = () => {
+        setUserName('');
+        setAuthState(AuthState.Unauthenticated);
+    }
+
   return (
     <BrowserRouter>    
         <div className="body bg-dark text-light">
         <header className="container-fluid">
             <nav className="navbar navbar-expand navbar-dark">
             <div className="navbar-brand">
-                BarkMarks<sup>&reg;</sup>
+                BarkMarks
             </div>
-            <menu className="navbar-nav">
-                {AuthState === AuthState.Authenticated && (
+            <menu className="navbar-nav flex-grow-1">
+                {(authState === AuthState.Unauthenticated || authState === AuthState.Unknown) && (
                     <li className="nav-item">
                     <NavLink className="nav-link" to="/">
                         Login
                     </NavLink>
                     </li>
                 )}
-                {AuthState === AuthState.Unauthenticated && (
+                {authState === AuthState.Authenticated && (
                     <li className="nav-item">
                     <NavLink className="nav-link" to="forest">
                         Forest
@@ -38,6 +45,13 @@ export default function App() {
                     About
                 </NavLink>
                 </li>
+                    {authState === AuthState.Authenticated && (
+                    <li className="nav-item ms-auto">
+                    <button type="button" className="nav-link btn btn-link logout-button" onClick={handleLogout}>
+                        Logout
+                    </button>
+                    </li>
+                )}
             </menu>
             </nav>
         </header>
@@ -69,3 +83,5 @@ export default function App() {
 function NotFound() {
   return <main className="container-fluid bg-secondary text-center">404: Return to sender. Address unknown.</main>;
 }
+
+//TODO: make sure page changes with log out or log in

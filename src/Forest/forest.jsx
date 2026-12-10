@@ -1,5 +1,7 @@
 import React from 'react';
 import './Forest.css';
+import Button from 'react-bootstrap/Button';
+import Form from 'react-bootstrap/Form';
 
 export function Forest() {
   return (
@@ -11,14 +13,22 @@ export function Forest() {
         </section>
 
         <div className="tree-side-controls">
-            <button className="btn btn-secondary tree-side-button tree-side-button-left" type="button">Last Tree</button>
-            <button className="btn btn-secondary tree-side-button tree-side-button-right" type="button">Next Tree</button>
+            <Button className="btn btn-secondary tree-side-button tree-side-button-left" type="button">
+                Last Tree
+            </Button>
+            <Button className="btn btn-secondary tree-side-button tree-side-button-right" type="button">
+                Next Tree
+            </Button>
         </div>
 
         <div className="forest-bottom-controls">
-            <input type="text" placeholder="Create a new tree" aria-label="New tree name"></input>
-            <button className="btn btn-primary" type="button">Create Tree</button>
-            <button className="btn btn-danger" type="button">Cut Tree</button>
+            <Form.Control type="text" placeholder="Create a new tree" aria-label="New tree name"></Form.Control>
+            <Button className="btn btn-primary" type="button">
+                Create Tree
+            </Button>
+            <Button className="btn btn-danger" type="button">
+                Cut Tree
+            </Button>
         </div>
     </main>
   );

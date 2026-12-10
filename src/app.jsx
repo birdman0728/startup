@@ -28,7 +28,7 @@ export default function App() {
             <menu className="navbar-nav flex-grow-1">
                 {(authState === AuthState.Unauthenticated || authState === AuthState.Unknown) && (
                     <li className="nav-item">
-                        
+
                     <NavLink className="nav-link" to="/">
                         Login
                     </NavLink>
@@ -82,5 +82,3 @@ export default function App() {
 function NotFound() {
   return <main className="container-fluid bg-secondary text-center">404: Return to sender. Address unknown.</main>;
 }
-
-//TODO: make sure page changes with log out or log in

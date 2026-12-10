@@ -47,9 +47,9 @@ export default function App() {
                 </li>
                     {authState === AuthState.Authenticated && (
                     <li className="nav-item ms-auto">
-                    <button type="button" className="nav-link btn btn-link logout-button" onClick={handleLogout}>
+                    <NavLink className="nav-link logout-button" to="/" onClick={handleLogout}>
                         Logout
-                    </button>
+                    </NavLink>
                     </li>
                 )}
             </menu>

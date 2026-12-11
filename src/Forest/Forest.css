@@ -6,6 +6,71 @@ main {
 	color: white;
 }
 
+.tree-image-stage {
+	position: absolute;
+	inset: 0;
+	z-index: 0;
+	overflow: hidden;
+	pointer-events: none;
+}
+
+.tree-image {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	width: min(85vw, 38rem);
+	height: min(70vh, 38rem);
+	object-fit: contain;
+	opacity: 0.92;
+	transform: translate(-50%, -50%);
+}
+
+.tree-image-outgoing.tree-slide-next {
+	animation: tree-exit-left 500ms ease-in forwards;
+}
+
+.tree-image-incoming.tree-slide-next {
+	animation: tree-enter-right 500ms ease-out forwards;
+}
+
+.tree-image-outgoing.tree-slide-previous {
+	animation: tree-exit-right 500ms ease-in forwards;
+}
+
+.tree-image-incoming.tree-slide-previous {
+	animation: tree-enter-left 500ms ease-out forwards;
+}
+
+@keyframes tree-exit-left {
+	to {
+		transform: translate(-50%, -50%) translateX(-100vw);
+	}
+}
+
+@keyframes tree-enter-right {
+	from {
+		transform: translate(-50%, -50%) translateX(100vw);
+	}
+	to {
+		transform: translate(-50%, -50%);
+	}
+}
+
+@keyframes tree-exit-right {
+	to {
+		transform: translate(-50%, -50%) translateX(100vw);
+	}
+}
+
+@keyframes tree-enter-left {
+	from {
+		transform: translate(-50%, -50%) translateX(-100vw);
+	}
+	to {
+		transform: translate(-50%, -50%);
+	}
+}
+
 .forest-intro {
 	position: relative;
 	z-index: 1;
@@ -18,6 +83,19 @@ main {
 .forest-intro h1,
 .forest-intro p {
 	margin-top: 0;
+}
+
+.tree-links {
+	max-height: 7rem;
+	margin: 0.5rem 0 0;
+	padding: 0;
+	overflow-y: auto;
+	list-style: none;
+}
+
+.tree-links a {
+	color: white;
+	overflow-wrap: anywhere;
 }
 
 .trees-planted {
@@ -48,6 +126,7 @@ main {
 
 .forest-bottom-controls {
 	position: absolute;
+	z-index: 1;
 	bottom: 1.25rem;
 	left: 50%;
 	display: flex;
@@ -64,12 +143,43 @@ main {
 	box-shadow: 0 2px 10px rgb(0 0 0 / 25%);
 }
 
+.forest-link-controls {
+	position: absolute;
+	z-index: 1;
+	bottom: 6rem;
+	left: 50%;
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	align-items: center;
+	gap: 0.5rem;
+	width: min(38rem, calc(100% - 2rem));
+	max-width: calc(100% - 2rem);
+	padding: 0.75rem;
+	transform: translateX(-50%);
+	border-radius: 0.35rem;
+	background: rgb(255 255 255 / 92%);
+	box-shadow: 0 2px 10px rgb(0 0 0 / 25%);
+}
+
 .forest-bottom-controls input {
 	flex: 1 1 12rem;
 	min-width: 0;
 	padding: 0.45rem 0.6rem;
 	border: 1px solid #777;
 	border-radius: 2px;
+}
+
+.forest-link-controls input {
+	flex: 1 1 14rem;
+	min-width: 0;
+	padding: 0.45rem 0.6rem;
+	border: 1px solid #777;
+	border-radius: 2px;
+}
+
+.forest-link-controls .invalid-feedback {
+	flex-basis: 100%;
 }
 
 button,
@@ -110,5 +220,12 @@ button:hover,
 	.trees-planted {
 		right: 0.75rem;
 		bottom: 5rem;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.tree-image-outgoing,
+	.tree-image-incoming {
+		animation-duration: 1ms;
 	}
 }
